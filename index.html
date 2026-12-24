@@ -1,1 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi"><head><style>@layer robin-canvas-defaults{:where(canvas,button,button *,[role="button"],[role="button"] *,[role="slider"],[role="slider"] *,[role="switch"],[role="switch"] *,[role="tab"],[role="tab"] *,input[type="button"],input[type="submit"],input[type="reset"]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){touch-action:manipulation}input:not([type="button"]):not([type="submit"]):not([type="reset"]),textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable]:not([contenteditable="false"]) *{-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}}</style><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Tường Vi • 24/12/2004 • A$AP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+    <!-- Three.js r128 UMD (classic script, no importmap/module) + fallback CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';document.head.appendChild(s);"></script>
 
+    <!-- Cấu hình khóa JSON an toàn (KHÔNG chứa code JS, KHÔNG phá HTML parser) -->
+    <script type="application/json" id="locked-config-data">{"locked":true,"title":"Chúc Mừng Sinh Nhật Tường Vi","bannerSub":"24 • 12 • 2004  ✦  A$AP STAR","body":"Chúc Tường Vi bước sang tuổi 22 thật rạng rỡ, luôn xinh đẹp, vui vẻ, bình an, ngập tràn yêu thương và cháy hết mình với mọi ước mơ phía trước nhé!\n\nToàn thể member A$AP STAR vô cùng vinh dự được góp mặt và quẩy hết mình trong bữa tiệc sinh nhật đặc biệt này. Chúc bạn một ngày thật đáng nhớ và luôn tỏa sáng! ✨🎉💐","sign":"— FOUNDER A$AP —"}</script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 42%, #241022 0%, #120712 58%, #090309 100%);
+            color: #fff5f8;
+            font-family: 'Inter', sans-serif;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .font-serif-lux {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        #matrixCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+            pointer-events: none;
+        }
+        #threeContainer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: grab;
+        }
+        #threeContainer:active {
+            cursor: grabbing;
+        }
+        #watercolor-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 25;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #watercolor-canvas.active {
+            opacity: 1;
+        }
+
+        /* Bảng chúc mừng khung vàng hồng ở trên cùng */
+        .top-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(46, 18, 40, 0.78) 0%, rgba(24, 10, 22, 0.85) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(244, 198, 154, 0.45);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(244, 143, 177, 0.2), inset 0 1px 0 rgba(255, 240, 245, 0.2);
+        }
+        .top-banner::before {
+            content: '';
+            position: absolute;
+            inset: -1.5px;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: linear-gradient(110deg, rgba(247,208,154,0.18) 15%, rgba(255,244,214,0.82) 50%, rgba(247,208,154,0.18) 85%);
+            background-size: 220% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: shimmerBorder 4.5s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes shimmerBorder {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .corner-gem {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #fff2cc, #d9a05b);
+            transform: rotate(45deg);
+            box-shadow: 0 0 8px rgba(255, 224, 160, 0.7);
+            pointer-events: none;
+        }
+        .gem-tl { top: -4px; left: -4px; }
+        .gem-tr { top: -4px; right: -4px; }
+        .gem-bl { bottom: -4px; left: -4px; }
+        .gem-br { bottom: -4px; right: -4px; }
+
+        .glass-plum {
+            background: rgba(34, 14, 30, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(244, 184, 208, 0.34);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+        }
+        .letter-glass {
+            background: linear-gradient(155deg, rgba(255, 248, 250, 0.9) 0%, rgba(255, 236, 243, 0.86) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(242, 168, 194, 0.65);
+            box-shadow: 0 20px 55px rgba(20, 4, 16, 0.5), 0 0 32px rgba(255, 196, 218, 0.35);
+            color: #42172c;
+        }
+        .btn-action {
+            color: #fff4f8;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .btn-action:hover {
+            background: rgba(217, 75, 122, 0.44);
+            border-color: rgba(255, 212, 228, 0.68);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(217, 75, 122, 0.28);
+        }
+        .btn-action:active {
+            transform: scale(0.96);
+        }
+        .fade-ui {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .ui-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px) scale(0.98);
+        }
+        .ui-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+        .modal-hidden {
+            display: none !important;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(244, 143, 177, 0.35); }
+            50% { box-shadow: 0 0 24px rgba(255, 196, 218, 0.75); }
+        }
+        .ribbon-hint-pill {
+            animation: pulseGlow 2.2s ease-in-out infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-12{bottom:3rem}.bottom-4{bottom:1rem}.left-3\.5{left:0.875rem}.right-3\.5{right:0.875rem}.top-3{top:0.75rem}.top-3\.5{top:0.875rem}.mb-1{margin-bottom:0.25rem}.mb-3\.5{margin-bottom:0.875rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:0.125rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-2{height:0.5rem}.h-8{height:2rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.w-0{width:0px}.w-48{width:12rem}.w-8{width:2rem}.w-full{width:100%}.min-w-\[130px\]{min-width:130px}.min-w-\[150px\]{min-width:150px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.select-all{-webkit-user-select:all;user-select:all}.resize-y{resize:vertical}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-\[\#f598b8\]\/35{border-color:rgb(245 152 184 / 0.35)}.border-\[\#f5c2d6\]\/35{border-color:rgb(245 194 214 / 0.35)}.border-\[\#f5c2d6\]\/40{border-color:rgb(245 194 214 / 0.4)}.border-\[\#f5c2d6\]\/45{border-color:rgb(245 194 214 / 0.45)}.border-\[\#f5d39b\]\/35{border-color:rgb(245 211 155 / 0.35)}.border-\[\#f5d39b\]\/40{border-color:rgb(245 211 155 / 0.4)}.border-\[\#f5d39b\]\/45{border-color:rgb(245 211 155 / 0.45)}.border-\[\#f5d39b\]\/55{border-color:rgb(245 211 155 / 0.55)}.border-emerald-300\/40{border-color:rgb(110 231 183 / 0.4)}.border-transparent{border-color:transparent}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-\[\#140512\]\/45{background-color:rgb(20 5 18 / 0.45)}.bg-\[\#180716\]\/85{background-color:rgb(24 7 22 / 0.85)}.bg-\[\#1c0a1a\]\/85{background-color:rgb(28 10 26 / 0.85)}.bg-\[\#3d142a\]\/70{background-color:rgb(61 20 42 / 0.7)}.bg-\[\#d94b7a\]\/15{background-color:rgb(217 75 122 / 0.15)}.bg-\[\#d94b7a\]\/50{background-color:rgb(217 75 122 / 0.5)}.bg-\[\#f5d39b\]\/20{background-color:rgb(245 211 155 / 0.2)}.bg-black\/45{background-color:rgb(0 0 0 / 0.45)}.bg-emerald-950\/45{background-color:rgb(2 44 34 / 0.45)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#d94b7a\]{--tw-gradient-from:#d94b7a var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 75 122 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#f7a8c8\]{--tw-gradient-to:rgb(247 168 200 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f7a8c8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#ec7aa1\]{--tw-gradient-to:#ec7aa1 var(--tw-gradient-to-position)}.to-\[\#f7d488\]{--tw-gradient-to:#f7d488 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#072119\]{--tw-text-opacity:1;color:rgb(7 33 25 / var(--tw-text-opacity, 1))}.text-\[\#4f1d34\]{--tw-text-opacity:1;color:rgb(79 29 52 / var(--tw-text-opacity, 1))}.text-\[\#6e173a\]{--tw-text-opacity:1;color:rgb(110 23 58 / var(--tw-text-opacity, 1))}.text-\[\#7a2042\]{--tw-text-opacity:1;color:rgb(122 32 66 / var(--tw-text-opacity, 1))}.text-\[\#86efac\]{--tw-text-opacity:1;color:rgb(134 239 172 / var(--tw-text-opacity, 1))}.text-\[\#8c274e\]{--tw-text-opacity:1;color:rgb(140 39 78 / var(--tw-text-opacity, 1))}.text-\[\#9c2856\]{--tw-text-opacity:1;color:rgb(156 40 86 / var(--tw-text-opacity, 1))}.text-\[\#b83260\]{--tw-text-opacity:1;color:rgb(184 50 96 / var(--tw-text-opacity, 1))}.text-\[\#f5d39b\]{--tw-text-opacity:1;color:rgb(245 211 155 / var(--tw-text-opacity, 1))}.text-\[\#f8c8dc\]{--tw-text-opacity:1;color:rgb(248 200 220 / var(--tw-text-opacity, 1))}.text-\[\#f8d7e6\]{--tw-text-opacity:1;color:rgb(248 215 230 / var(--tw-text-opacity, 1))}.text-\[\#fce7c0\]{--tw-text-opacity:1;color:rgb(252 231 192 / var(--tw-text-opacity, 1))}.text-\[\#fde0ec\]\/90{color:rgb(253 224 236 / 0.9)}.text-\[\#fde4ec\]{--tw-text-opacity:1;color:rgb(253 228 236 / var(--tw-text-opacity, 1))}.text-\[\#ffe4ef\]{--tw-text-opacity:1;color:rgb(255 228 239 / var(--tw-text-opacity, 1))}.text-\[\#ffe6f0\]{--tw-text-opacity:1;color:rgb(255 230 240 / var(--tw-text-opacity, 1))}.text-\[\#fff4f8\]{--tw-text-opacity:1;color:rgb(255 244 248 / var(--tw-text-opacity, 1))}.text-\[\#fff5f8\]{--tw-text-opacity:1;color:rgb(255 245 248 / var(--tw-text-opacity, 1))}.text-emerald-100\/85{color:rgb(209 250 229 / 0.85)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.placeholder-\[\#f8c8dc\]\/50::placeholder{color:rgb(248 200 220 / 0.5)}.opacity-0{opacity:0}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-\[width\]{transition-property:width;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-75{transition-duration:75ms}.hover\:bg-\[\#3a1632\]\/90:hover{background-color:rgb(58 22 50 / 0.9)}.hover\:bg-\[\#d94b7a\]\/25:hover{background-color:rgb(217 75 122 / 0.25)}.hover\:bg-\[\#d94b7a\]\/70:hover{background-color:rgb(217 75 122 / 0.7)}.hover\:bg-\[\#f5d39b\]\/35:hover{background-color:rgb(245 211 155 / 0.35)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:from-emerald-400:hover{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-teal-400:hover{--tw-gradient-to:#2dd4bf var(--tw-gradient-to-position)}.hover\:brightness-105:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-\[\#f5d39b\]:focus{--tw-border-opacity:1;border-color:rgb(245 211 155 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:top-5{top:1.25rem}.sm\:inline{display:inline}.sm\:w-60{width:15rem}.sm\:gap-1\.5{gap:0.375rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-9{padding-left:2.25rem;padding-right:2.25rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[15px\]{font-size:15px}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}</style>
+    <style id="responsive-birthday-layout">
+      html, body { width:100%; min-height:100%; margin:0; overflow:hidden; }
+      body { min-height:100vh; min-height:100dvh; }
+      #matrixCanvas, #threeContainer {
+        position:fixed !important; inset:0 !important;
+        width:100vw !important; height:100vh !important; height:100dvh !important;
+      }
+      #matrixCanvas { pointer-events:none; }
+      #threeContainer { display:block; pointer-events:auto; }
+      #threeContainer canvas {
+        display:block; width:100% !important; height:100% !important;
+      }
+      @media (max-width: 600px) {
+        #cakeControls { bottom:max(12px, env(safe-area-inset-bottom)); padding-left:8px; padding-right:8px; }
+        #cakeControls > div { max-width:100%; }
+        .top-banner { padding-left:14px !important; padding-right:14px !important; }
+      }
+    </style>
+</head>
+<body>
+    <!-- Lớp 1: Nền Matrix chữ hồng rơi -->
+    <canvas id="matrixCanvas" width="358" height="653"></canvas>
+
+    <!-- Lớp 2: Khung cảnh 3D Three.js trong suốt -->
+    <div id="threeContainer"></div>
+
+    <!-- Lớp 3: Bảng chúc mừng ở trên cùng -->
+    <div class="fixed top-3 sm:top-5 inset-x-0 flex justify-center px-3 pointer-events-none" style="z-index:10;">
+        <div class="top-banner rounded-2xl px-6 sm:px-9 py-2.5 sm:py-3 text-center max-w-md w-full">
+            <span class="corner-gem gem-tl"></span>
+            <span class="corner-gem gem-tr"></span>
+            <span class="corner-gem gem-bl"></span>
+            <span class="corner-gem gem-br"></span>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.3em] text-[#f5d39b] uppercase">
+                HAPPY BIRTHDAY
+            </div>
+            <h1 class="font-serif-lux text-2xl sm:text-3xl font-bold text-[#fff4f8] tracking-wide leading-tight mt-0.5">
+                Tường Vi
+            </h1>
+            <div id="bannerSubtitle" class="text-[11px] sm:text-xs font-medium tracking-[0.18em] text-[#f8c8dc] mt-0.5">24 • 12 • 2004  ✦  A$AP STAR</div>
+        </div>
+    </div>
+
+    <!-- Lớp 4: Thanh tiến độ khi kéo dây ruy-băng mở quà -->
+    <div id="pullBarWrap" class="fixed bottom-12 inset-x-0 flex flex-col items-center gap-2 pointer-events-none fade-ui ui-hidden" style="z-index:10;">
+        <div class="ribbon-hint-pill glass-plum px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-[#ffe4ef] tracking-wide">
+            Kéo dây mở quà ✨
+        </div>
+        <div class="w-48 sm:w-60 h-2 rounded-full bg-white/15 overflow-hidden border border-[#f5c2d6]/40 backdrop-blur">
+            <div id="pullBarFill" class="h-full w-0 bg-gradient-to-r from-[#d94b7a] via-[#f7a8c8] to-[#f7d488] rounded-full transition-[width] duration-75" style="width: 100%;"></div>
+        </div>
+    </div>
+
+    <!-- Lớp 5: Thanh điều khiển kính mờ dưới đáy (khi đã mở bánh kem) -->
+    <div id="cakeControls" class="fixed bottom-4 inset-x-0 flex justify-center px-3 fade-ui ui-visible" style="z-index:10;">
+        <div class="glass-plum rounded-full px-2 py-1.5 flex items-center gap-1 sm:gap-1.5 flex-wrap justify-center max-w-full">
+            <button id="btnBlow" class="btn-action px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-transparent flex items-center gap-1.5">
+                <span id="blowIcon">🕯️</span><span id="blowText">Thổi nến</span>
+            </button>
+            <button id="btnCard" class="btn-action px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-transparent flex items-center gap-1.5">
+                <span>💌</span><span>Lời chúc</span>
+            </button>
+            <button id="btnMusic" class="btn-action px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-transparent flex items-center gap-1.5">
+                <span id="musicIcon">🔊</span><span class="hidden sm:inline">Nhạc</span>
+            </button>
+            <button id="btnReset" class="btn-action px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-transparent flex items-center gap-1.5">
+                <span>🎁</span><span>Mở lại quà</span>
+            </button>
+            <button id="btnEdit" class="btn-action px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#f5d39b]/35 text-[#fce7c0] flex items-center gap-1.5">
+                <span>✏️</span><span>Chỉnh sửa văn</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Lớp 6: Canvas hoa màu nước bung toàn màn hình -->
+    <canvas id="watercolor-canvas" width="626" height="1142" class=""></canvas>
+
+    <!-- Lớp 7: Thiệp chúc mừng (ẩn bằng modal-hidden khi đóng) -->
+    <div id="cardModal" class="fixed inset-0 flex items-center justify-center p-4 bg-[#140512]/45 backdrop-blur-[2px] modal-hidden" style="z-index:30;">
+        <div class="letter-glass relative w-full max-w-md rounded-3xl p-6 sm:p-8 text-center">
+            <button id="btnEditInCard" aria-label="Sửa lời chúc" class="absolute top-3.5 left-3.5 px-2.5 h-8 rounded-full bg-[#d94b7a]/15 hover:bg-[#d94b7a]/25 text-[#8c274e] flex items-center gap-1 text-xs font-semibold transition">
+                <span>✏️</span><span>Sửa</span>
+            </button>
+            <button id="btnCloseCard" aria-label="Đóng thiệp" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#d94b7a]/15 hover:bg-[#d94b7a]/25 text-[#7a2042] flex items-center justify-center text-sm font-bold transition">
+                ✕
+            </button>
+
+            <div class="text-[11px] font-bold tracking-[0.25em] text-[#b83260] uppercase mb-1">
+                24 • 12 • 2004
+            </div>
+            <h2 id="cardTitle" class="font-serif-lux text-2xl sm:text-3xl font-bold text-[#6e173a] mb-4">Chúc Mừng Sinh Nhật Tường Vi</h2>
+            <p id="cardBody" class="text-sm sm:text-[15px] leading-relaxed text-[#4f1d34] whitespace-pre-line mb-5">Chúc Tường Vi bước sang tuổi 22 thật rạng rỡ, luôn xinh đẹp, vui vẻ, bình an, ngập tràn yêu thương và cháy hết mình với mọi ước mơ phía trước nhé!
+
+Toàn thể member A$AP STAR vô cùng vinh dự được góp mặt và quẩy hết mình trong bữa tiệc sinh nhật đặc biệt này. Chúc bạn một ngày thật đáng nhớ và luôn tỏa sáng! ✨🎉💐</p>
+            <div id="cardSign" class="font-serif-lux italic text-base sm:text-lg font-semibold text-[#9c2856] mb-5">— FOUNDER A$AP —</div>
+            <button id="btnCloseCardBottom" class="px-6 py-2 rounded-full bg-gradient-to-r from-[#d94b7a] to-[#ec7aa1] text-white text-xs sm:text-sm font-semibold shadow-md hover:brightness-105 active:scale-95 transition">
+                Đóng thiệp
+            </button>
+        </div>
+    </div>
+
+    <!-- Lớp 8: Modal Chỉnh sửa văn bản & Xuất bản khóa chỉ đọc -->
+    <div id="editModal" class="fixed inset-0 flex items-center justify-center p-4 bg-[#120612]/72 backdrop-blur-sm modal-hidden" style="z-index:40;">
+        <div class="glass-plum relative w-full max-w-lg rounded-3xl p-5 sm:p-6 text-left max-h-[90vh] overflow-y-auto border border-[#f5c2d6]/40">
+            <button id="btnCloseEdit" aria-label="Đóng chỉnh sửa" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#ffe6f0] flex items-center justify-center text-sm font-bold transition">
+                ✕
+            </button>
+            <div class="text-[11px] font-bold tracking-[0.22em] text-[#f5d39b] uppercase mb-1">
+                CHỈNH SỬA &amp; KHÓA CHỈ ĐỌC
+            </div>
+            <h3 class="font-serif-lux text-xl sm:text-2xl font-bold text-[#fff4f8] mb-3.5">
+                Chỉnh sửa văn bản lời chúc
+            </h3>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div>
+                    <label for="inputCardTitle" class="block text-[#f8d7e6] font-medium mb-1">Tiêu đề thiệp</label>
+                    <input id="inputCardTitle" type="text" class="w-full rounded-xl bg-[#1c0a1a]/85 border border-[#f5c2d6]/35 px-3.5 py-2 text-[#fff5f8] focus:outline-none focus:border-[#f5d39b]">
+                </div>
+                <div>
+                    <label for="inputBannerSub" class="block text-[#f8d7e6] font-medium mb-1">Dòng phụ trên bảng</label>
+                    <input id="inputBannerSub" type="text" class="w-full rounded-xl bg-[#1c0a1a]/85 border border-[#f5c2d6]/35 px-3.5 py-2 text-[#fff5f8] focus:outline-none focus:border-[#f5d39b]">
+                </div>
+                <div>
+                    <label for="inputCardBody" class="block text-[#f8d7e6] font-medium mb-1">Nội dung lời chúc</label>
+                    <textarea id="inputCardBody" rows="4" class="w-full rounded-xl bg-[#1c0a1a]/85 border border-[#f5c2d6]/35 px-3.5 py-2 text-[#fff5f8] focus:outline-none focus:border-[#f5d39b] resize-y"></textarea>
+                </div>
+                <div>
+                    <label for="inputCardSign" class="block text-[#f8d7e6] font-medium mb-1">Chữ ký cuối thư</label>
+                    <input id="inputCardSign" type="text" class="w-full rounded-xl bg-[#1c0a1a]/85 border border-[#f5c2d6]/35 px-3.5 py-2 text-[#fff5f8] focus:outline-none focus:border-[#f5d39b]">
+                </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+                <button id="btnPreviewText" class="flex-1 min-w-[130px] px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-[#f5c2d6]/40 text-[#fff4f8] text-xs sm:text-sm font-semibold transition">
+                    👁️ Áp dụng xem trước
+                </button>
+                <button id="btnTestLocked" class="flex-1 min-w-[150px] px-3.5 py-2 rounded-full bg-[#f5d39b]/20 hover:bg-[#f5d39b]/35 border border-[#f5d39b]/45 text-[#fce7c0] text-xs sm:text-sm font-semibold transition">
+                    🔒 Xem thử chế độ khóa
+                </button>
+            </div>
+
+            <!-- Phương án 1: Tải file HTML đã khóa -->
+            <div class="mt-4 p-3.5 rounded-2xl bg-emerald-950/45 border border-emerald-300/40 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Tải file HTML đã khóa (Mở được 100%)</span>
+                    <span id="downloadToast" class="text-[11px] font-semibold text-emerald-300 opacity-0 transition-opacity" style="opacity: 0;">Đã tải file!</span>
+                </div>
+                <button id="btnDownloadLocked" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-[#072119] text-xs sm:text-sm font-bold shadow-lg transition active:scale-[0.98]">
+                    ⬇️ Tải file HTML đã khóa (chuc_mung_sinh_nhat_tuong_vi.html)
+                </button>
+                <p class="text-[11px] text-emerald-100/85 leading-relaxed">
+                    Gửi trực tiếp file này hoặc kéo thả vào <span class="underline font-semibold text-emerald-200">app.netlify.com/drop</span> để có link mở trên mọi điện thoại.
+                </p>
+            </div>
+
+            <!-- Phương án 2: Tạo Link Khóa (#locked=...) -->
+            <div class="mt-3 p-3.5 rounded-2xl bg-[#180716]/85 border border-[#f5d39b]/40 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[#f5d39b] uppercase tracking-wider">Tạo Link Khóa (#locked=...)</span>
+                    <span id="copyToast" class="text-[11px] font-semibold text-[#86efac] opacity-0 transition-opacity">Đã sao chép!</span>
+                </div>
+                <div id="sandboxNotice" class="text-[11px] text-[#fde0ec]/90 bg-[#3d142a]/70 border border-[#f598b8]/35 rounded-xl p-2 leading-relaxed">
+                    Bạn đang ở cửa sổ xem trước/local. Hãy dán link web đã đăng tải vào ô dưới để ghép đuôi khóa:
+                </div>
+                <div id="customBaseUrlWrap" class="">
+                    <input id="inputBaseUrl" type="url" placeholder="VD: https://ten-web.netlify.app" class="w-full rounded-lg bg-black/45 border border-[#f5c2d6]/35 px-3 py-1.5 text-xs text-[#fff5f8] placeholder-[#f8c8dc]/50 focus:outline-none focus:border-[#f5d39b]">
+                </div>
+                <div class="flex gap-2">
+                    <input id="lockedLinkInput" type="text" readonly="" placeholder="Link khóa sẽ hiện ở đây..." class="flex-1 rounded-lg bg-black/45 border border-white/15 px-3 py-2 text-xs text-[#fde4ec] select-all focus:outline-none">
+                    <button id="btnCopyLink" class="px-3.5 py-2 rounded-lg bg-[#d94b7a]/50 hover:bg-[#d94b7a]/70 border border-[#f5c2d6]/45 text-xs font-semibold text-white whitespace-nowrap transition">
+                        📋 Sao chép link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút thoát xem thử chế độ khóa -->
+    <button id="btnExitPreviewLock" class="modal-hidden fixed top-3.5 right-3.5 glass-plum px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#fce7c0] border border-[#f5d39b]/55 hover:bg-[#3a1632]/90 transition shadow-lg" style="z-index:50;">
+        🔓 Thoát xem thử
+    </button>
+
+    <script>
+    /* =========================================================================
+       PHẦN 0: QUẢN LÝ CHỈNH SỬA VĂN BẢN & CHẾ ĐỘ KHÓA (AN TOÀN TUYỆT ĐỐI)
+       ========================================================================= */
+    (function initTextLockManager() {
+        var defaultData = {
+            title: 'Chúc Mừng Sinh Nhật Tường Vi',
+            bannerSub: '24 • 12 • 2004  ✦  A$AP CREW',
+            body: 'Chúc Tường Vi bước sang tuổi 22 thật rạng rỡ, luôn xinh đẹp, vui vẻ, bình an, ngập tràn yêu thương và cháy hết mình với mọi ước mơ phía trước nhé!\n\nBăng nhóm A$AP vô cùng vinh dự được góp mặt và quẩy hết mình trong bữa tiệc sinh nhật đặc biệt này. Chúc bạn một ngày thật đáng nhớ và luôn tỏa sáng! ✨🎉💐',
+            sign: '— Băng nhóm A$AP'
+        };
+
+        var currentData = {
+            title: defaultData.title,
+            bannerSub: defaultData.bannerSub,
+            body: defaultData.body,
+            sign: defaultData.sign
+        };
+
+        function utf8ToBase64Url(str) {
+            try {
+                var bytes;
+                if (typeof TextEncoder !== 'undefined') {
+                    bytes = new TextEncoder().encode(str);
+                    var bin = '';
+                    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                }
+                return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function base64UrlToUtf8(token) {
+            try {
+                var b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                var bin = atob(b64);
+                if (typeof TextDecoder !== 'undefined') {
+                    var bytes = new Uint8Array(bin.length);
+                    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    return new TextDecoder().decode(bytes);
+                }
+                return decodeURIComponent(escape(bin));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function applyTextToDOM(data) {
+            var elSub = document.getElementById('bannerSubtitle');
+            var elTitle = document.getElementById('cardTitle');
+            var elBody = document.getElementById('cardBody');
+            var elSign = document.getElementById('cardSign');
+            if (elSub && typeof data.bannerSub === 'string') elSub.textContent = data.bannerSub;
+            if (elTitle && typeof data.title === 'string') elTitle.textContent = data.title;
+            if (elBody && typeof data.body === 'string') elBody.textContent = data.body;
+            if (elSign && typeof data.sign === 'string') elSign.textContent = data.sign;
+        }
+
+        function removeEditControls() {
+            var ids = ['btnEdit', 'btnEditInCard', 'editModal', 'btnExitPreviewLock'];
+            for (var i = 0; i < ids.length; i++) {
+                var el = document.getElementById(ids[i]);
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            }
+        }
+
+        function loadLockedConfig() {
+            // 1. Đọc từ thẻ JSON an toàn trong file HTML đã tải
+            try {
+                var cfgEl = document.getElementById('locked-config-data');
+                if (cfgEl && cfgEl.textContent) {
+                    var parsed = JSON.parse(cfgEl.textContent);
+                    if (parsed && parsed.locked) {
+                        currentData.title = parsed.title || defaultData.title;
+                        currentData.bannerSub = parsed.bannerSub || defaultData.bannerSub;
+                        currentData.body = parsed.body || defaultData.body;
+                        currentData.sign = parsed.sign || defaultData.sign;
+                        applyTextToDOM(currentData);
+                        removeEditControls();
+                        return true;
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Đọc từ #locked=<base64>
+            try {
+                var hash = window.location.hash || '';
+                var match = hash.match(/locked=([A-Za-z0-9\-_]+)/);
+                if (match && match[1]) {
+                    var jsonStr = base64UrlToUtf8(match[1]);
+                    if (jsonStr) {
+                        var obj = JSON.parse(jsonStr);
+                        if (obj && obj.locked) {
+                            currentData.title = obj.title || defaultData.title;
+                            currentData.bannerSub = obj.bannerSub || defaultData.bannerSub;
+                            currentData.body = obj.body || defaultData.body;
+                            currentData.sign = obj.sign || defaultData.sign;
+                            applyTextToDOM(currentData);
+                            removeEditControls();
+                            return true;
+                        }
+                    }
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function isRealHostedUrl() {
+            try {
+                var proto = window.location.protocol || '';
+                var href = (window.location.href || '').toLowerCase();
+                if (proto !== 'http:' && proto !== 'https:') return false;
+                if (
+                    href.indexOf('srcdoc') !== -1 ||
+                    href.indexOf('blob:') !== -1 ||
+                    href.indexOf('data:') !== -1 ||
+                    href.indexOf('googleusercontent.com') !== -1 ||
+                    href.indexOf('sandbox') !== -1
+                ) {
+                    return false;
+                }
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        if (loadLockedConfig()) return;
+
+        var editModal = document.getElementById('editModal');
+        var btnEdit = document.getElementById('btnEdit');
+        var btnEditInCard = document.getElementById('btnEditInCard');
+        var btnCloseEdit = document.getElementById('btnCloseEdit');
+        var inputTitle = document.getElementById('inputCardTitle');
+        var inputSub = document.getElementById('inputBannerSub');
+        var inputBody = document.getElementById('inputCardBody');
+        var inputSign = document.getElementById('inputCardSign');
+        var btnPreviewText = document.getElementById('btnPreviewText');
+        var btnTestLocked = document.getElementById('btnTestLocked');
+        var btnExitPreviewLock = document.getElementById('btnExitPreviewLock');
+        var btnDownloadLocked = document.getElementById('btnDownloadLocked');
+        var downloadToast = document.getElementById('downloadToast');
+        var sandboxNotice = document.getElementById('sandboxNotice');
+        var customBaseUrlWrap = document.getElementById('customBaseUrlWrap');
+        var inputBaseUrl = document.getElementById('inputBaseUrl');
+        var lockedLinkInput = document.getElementById('lockedLinkInput');
+        var btnCopyLink = document.getElementById('btnCopyLink');
+        var copyToast = document.getElementById('copyToast');
+
+        var hostedReal = isRealHostedUrl();
+        if (!hostedReal) {
+            if (sandboxNotice) sandboxNotice.classList.remove('hidden');
+            if (customBaseUrlWrap) customBaseUrlWrap.classList.remove('hidden');
+        }
+
+        function readForm() {
+            return {
+                title: (inputTitle.value || '').trim() || defaultData.title,
+                bannerSub: (inputSub.value || '').trim() || defaultData.bannerSub,
+                body: (inputBody.value || '').trim() || defaultData.body,
+                sign: (inputSign.value || '').trim() || defaultData.sign
+            }... (Còn 71 KB)
